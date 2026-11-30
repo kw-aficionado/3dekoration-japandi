@@ -1,0 +1,283 @@
+/* A self-contained, touch-first catalogue. Flexbox and percentage ratios work on older iPads. */
+* { box-sizing: border-box; }
+html { background: #f8f6f0; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f8f6f0;
+  color: #292e29;
+  font: normal 100%/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+button, select { font: inherit; color: inherit; }
+a { color: #394b40; }
+[hidden] { display: none !important; }
+a:focus, button:focus, select:focus { outline: 2px solid #925734; outline-offset: 3px; }
+.catalog-skip, .screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.catalog-skip:focus {
+  position: fixed;
+  z-index: 20;
+  top: .5rem;
+  left: .5rem;
+  width: auto;
+  height: auto;
+  clip: auto;
+  padding: .6rem 1rem;
+  background: #fff;
+}
+.catalog-bar {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 3px solid #394b40;
+  border-bottom: 1px solid #c9c9ba;
+  background: #f8f6f0;
+}
+.catalog-bar-inner, .catalog-main {
+  width: 94%;
+  max-width: 77rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+.catalog-bar-inner {
+  height: 4.5rem;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+}
+.catalog-brand {
+  flex: 0 0 auto;
+  margin-right: 1.15rem;
+  padding-right: 1.15rem;
+  border-right: 1px solid #c9c9ba;
+  color: #292e29;
+  font: 600 1.25rem/1.15 Georgia, "Times New Roman", serif;
+}
+.catalog-brand img { display: block; max-width: 7.5rem; height: auto; max-height: 3rem; }
+.catalog-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 3px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+.catalog-nav a {
+  display: inline-block;
+  vertical-align: middle;
+  min-height: 2.75rem;
+  padding: .65rem .85rem;
+  border-radius: 2px;
+  line-height: 1.45;
+  color: #394b40;
+  font-weight: 500;
+  text-decoration: none;
+}
+.catalog-nav a[aria-current="page"] { color: #fff; background: #394b40; }
+.catalog-nav a:not([aria-current]):focus, .catalog-nav a:not([aria-current]):hover { background: #e6e8df; }
+.catalog-main { padding-top: 6.9rem; padding-bottom: 2.5rem; }
+.catalog-main:focus { outline: none; }
+.catalog-intro {
+  display: -webkit-flex;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #bcbfb0;
+}
+.catalog-intro h1, .catalog-card h2, .catalog-gallery-header h2 {
+  margin: 0;
+  color: #292e29;
+  font: 400 2.85rem/1.08 "Iowan Old Style", Baskerville, Georgia, serif;
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.catalog-intro p { margin: 0 0 0 1rem; color: #586155; font-size: .9375rem; white-space: nowrap; }
+.catalog-products {
+  display: -webkit-flex;
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -.65rem;
+  margin-left: -.65rem;
+}
+.catalog-card {
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 50%;
+  margin-bottom: 2.4rem;
+  padding: 0 .65rem;
+}
+.catalog-frame {
+  position: relative;
+  background: #eeebe1;
+  color: #586155;
+}
+.catalog-frame::before { content: ""; display: block; padding-top: 75%; }
+.catalog-frame > img, .catalog-frame > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.catalog-frame > img { display: block; object-fit: contain; }
+.catalog-frame > span {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.catalog-zoom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.catalog-zoom span {
+  position: absolute;
+  bottom: .65rem;
+  right: .65rem;
+  min-height: 2.75rem;
+  padding: .4rem .8rem;
+  background: #fffefa;
+  color: #394b40;
+  border: 1px solid #959c8b;
+  border-radius: 2px;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.catalog-product-info {
+  flex: 1 1 auto;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 1rem 0 1.2rem;
+  border-bottom: 1px solid #c9c9ba;
+}
+.catalog-card h2 { font-size: 1.85rem; line-height: 1.17; }
+.catalog-price {
+  margin: .25rem 0 0;
+  color: #394b40;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.catalog-price ins { text-decoration: none; }
+.catalog-price del { color: #586155; font-weight: 400; }
+.catalog-colors { margin: .55rem 0 0; color: #51594f; font-size: .95rem; }
+.catalog-colors strong { color: #394b40; font-weight: 600; margin-right: .25rem; }
+.catalog-options {
+  width: 100%;
+  max-width: 100%;
+  min-height: 2.95rem;
+  margin: .8rem 0 0;
+  padding: .55rem 2.2rem .55rem .75rem;
+  border: 1px solid #929a8b;
+  border-radius: 2px;
+  color: #394b40;
+  /* iOS opens its native picker when the styled select is tapped. */
+  -webkit-appearance: none;
+  appearance: none;
+  background: #fffefa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23394b40' stroke-width='1.5' d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right .8rem center;
+  background-size: 1rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.catalog-pagination, .catalog-gallery-controls {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.catalog-pagination { margin: .4rem 0 1rem; }
+.catalog-pagination a, .catalog-gallery-controls button, .catalog-gallery-header button {
+  min-height: 2.85rem;
+  padding: .65rem 1.1rem;
+  border: 1px solid #929a8b;
+  border-radius: 2px;
+  background: #fffefa;
+  color: #394b40;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+  cursor: pointer;
+}
+.catalog-pagination span, .catalog-gallery-controls span { margin: 0 1.15rem; color: #586155; white-space: nowrap; }
+.catalog-pagination a[rel="next"] { background: #394b40; border-color: #394b40; color: #fff; }
+.catalog-empty { font-size: 1.125rem; }
+.catalog-gallery-open { position: fixed; width: 100%; overflow: hidden; }
+.catalog-lightbox {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  background: #f8f6f0;
+}
+.catalog-gallery-header {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: .7rem;
+}
+.catalog-gallery-header h2 { margin-right: 1rem; font-size: 1.8rem; }
+.catalog-gallery-header button { padding-left: 1.6rem; padding-right: 1.6rem; }
+.catalog-gallery-frame {
+  flex: 1 1 0%;
+  position: relative;
+  min-height: 0;
+  background: #eeebe1;
+}
+.catalog-gallery-frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.catalog-gallery-controls { padding-top: 1rem; }
+.catalog-gallery-controls button:disabled { background: transparent; opacity: .48; cursor: default; }
+@media (min-width: 1080px) {
+  .catalog-card { width: 33.3333%; }
+}
+@media (max-width: 599px) {
+  .catalog-brand { display: none; }
+  .catalog-main, .catalog-bar-inner { width: 92%; }
+  .catalog-bar-inner { height: 3.75rem; }
+  .catalog-main { padding-top: 5.2rem; }
+  .catalog-intro { margin-bottom: 1.2rem; }
+  .catalog-intro h1 { font-size: 2.25rem; }
+  .catalog-card { width: 100%; margin-bottom: 1.7rem; }
+  .catalog-gallery-header h2 { font-size: 1.45rem; }
+  .catalog-lightbox { padding: .65rem; }
+  .catalog-gallery-controls button, .catalog-pagination a { padding-inline: .5rem; padding-left: .5rem; padding-right: .5rem; }
+  .catalog-gallery-controls span, .catalog-pagination span { margin: 0 .5rem; }
+}

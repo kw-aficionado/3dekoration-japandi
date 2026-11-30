@@ -30,6 +30,16 @@ jobs:
             --blueprint=tests/layout-blueprint.json
       - name: Build installable ZIP
         run: python3 scripts/package.py
+      - name: Verify the catalog in WooCommerce
+        run: |
+          curl --fail --silent --show-error --location https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip -o "$RUNNER_TEMP/woocommerce.zip"
+          unzip -q "$RUNNER_TEMP/woocommerce.zip" -d "$RUNNER_TEMP/catalog-plugins"
+          npx --yes @wp-playground/cli@3.1.65 server --wp=7.1.5 --php=8.3 --workers=1 --port=9413 \
+            --mount="$RUNNER_TEMP/catalog-plugins/woocommerce":/wordpress/wp-content/plugins/woocommerce \
+            --mount=./dist:/packages --mount=./tests:/fixtures --blueprint=tests/catalog-blueprint.json > "$RUNNER_TEMP/catalog-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          php tests/catalog-http.php || { cat "$RUNNER_TEMP/catalog-server.log"; exit 1; }
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

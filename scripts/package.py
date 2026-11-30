@@ -8,9 +8,13 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "3dekoration-japandi"
-REQUIRED = ("style.css", "functions.php", "inc/updates.php", "inc/inherit-layout.php", "assets/japandi.css")
+REQUIRED = (
+    "style.css", "functions.php", "inc/updates.php", "inc/inherit-layout.php",
+    "inc/catalog.php", "inc/catalog-data.php", "assets/japandi.css",
+    "assets/catalog.css", "assets/catalog.js", "views/catalog.php",
+)
 ROOT_FILES = ("style.css", "functions.php", "theme.json", "screenshot.png", "LICENSE", "LICENSE.txt")
-THEME_DIRS = ("inc", "assets", "styles", "patterns", "templates", "parts", "languages")
+THEME_DIRS = ("inc", "assets", "styles", "patterns", "templates", "parts", "languages", "views")
 
 
 def package(tag):

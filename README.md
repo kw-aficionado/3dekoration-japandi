@@ -19,6 +19,27 @@ Sider, produktkategorier, produkter, medier og menuer beholder deres eksisterend
 
 Du kan skifte tilbage ved at aktivere **Twenty Twenty-Four** under **Udseende → Temaer**. Begge temaer husker deres egne skabelontilpasninger.
 
+## Kundekatalog på iPad
+
+Med **3Dekoration Japandi 1.1.0** eller nyere som aktivt tema kan du åbne [butikkens katalog](https://3dekoration.dk/katalog/) direkte. Kataloget har sin egen visning med store produktfotos, butikspriser, farver og en fast kategorimenu. Vareoplysningerne kommer fra WooCommerce. Genåbn den aktuelle kategori for at hente de seneste priser. Kataloget bruger butikkens internetforbindelse. Med simple permanente links bruges `/?tredekoration_katalog=1`.
+
+### iPad mini med iOS 12.5.8
+
+1. Åbn kataloget i Safari på iPad’en. Vælg **Del → Føj til hjemmeskærm**, kald det **3Dekoration**, og åbn det fra det nye symbol. Så fylder kataloget skærmen.
+2. Åbn **Indstillinger → Generelt → Tilgængelighed → Forenklet adgang**. Slå funktionen til, og vælg en kode til personalet under kodeindstillingerne.
+3. Åbn kataloget fra hjemmeskærmen igen. Hold iPad’en i højformat, og tryk hurtigt tre gange på **Hjem**. Vælg **Forenklet adgang**, hvis der vises en liste. Under **Indstillinger** skal **Berøring** være slået til og **Bevægelse** være slået fra. Tryk **Start**.
+4. Afprøv som kunde. Et enkelt tryk på Hjem skal holde dig i kataloget. Du skal kunne scrolle, skifte kategori og vælge en variant. For at afslutte på iOS 12 med kode skal du trykke tre gange på Hjem, indtaste personalets kode og vælge **Afslut**. [Apples iPad-vejledning](https://support.apple.com/en-ca/guide/ipad/ipada16d1374/ipados)
+
+Skal skærmen lyse hele åbningsdagen, så tilslut strøm og vælg **Indstillinger → Skærm & lysstyrke → Automatisk lås → Aldrig**. Hvis menuen for Forenklet adgang viser **Mirror Display Auto-Lock**, skal den følge skærmens almindelige låseindstilling. [Vejledning til automatisk lås på iOS 12](https://support.kioskgroup.com/article/899-ios-12-with-guided-access-causing-kiosk-pro-to-sleep)
+
+### Fast kiosk efter genstart
+
+Apples **Single App Mode** genåbner den valgte app efter genstart. Brug en Mac med Apple Configurator, hvis iPad’en skal stå fast i butikken med den funktion.
+
+1. Tag backup af iPad’en først. Første manuelle klargøring til overvågning af en allerede konfigureret iPad kræver sletning. Tilslut iPad’en med USB, vælg den i Apple Configurator og brug **Actions → Prepare → Manual Configuration → Supervise devices**. Hvis den allerede er overvåget af din organisation, kan du fortsætte med dens eksisterende administration. [Apples vejledning til klargøring](https://support.apple.com/guide/apple-configurator-mac/prepare-an-iphone-ipad-or-apple-tv-manually-cad99bc2a859/mac)
+2. Sæt en kioskbrowser, der understøtter din iOS-version, til at starte på katalogets adresse og begrænse navigationen til kataloget. Alternativt kan du bruge Safari med en administreret liste over tilladte websteder. En applås alene giver stadig adgang til de webadresser, browseren tillader.
+3. Vælg iPad’en i Apple Configurator. Vælg **Actions → Advanced → Start Single App Mode**, vælg den installerede browser, og behold berøring aktiveret. Test både Hjem-knappen og en genstart, inklusive at kategorier og billeder indlæses. Låsen kan fjernes fra Mac’en med **Stop Single App Mode** i samme menu. [Apples vejledning til Single App Mode](https://support.apple.com/en-gb/guide/apple-configurator-mac/cadbf9c172/mac)
+
 ## Automatiske opdateringer fra GitHub
 
 Fra version 1.0.0 kan det aktive tema hente stabile udgivelser anonymt fra det offentlige GitHub-repository.

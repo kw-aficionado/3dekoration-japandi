@@ -7,6 +7,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/inherit-layout.php';
 require_once __DIR__ . '/inc/updates.php';
+require_once __DIR__ . '/inc/catalog.php';
 
 function tredekoration_japandi_enqueue_styles() {
 	wp_enqueue_style(
