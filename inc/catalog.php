@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-function tredekoration_japandi_catalog_url( $category = '', $page = 1 ) {
+function tredekoration_japandi_catalog_url( $category = '' ) {
 	global $wp_rewrite;
 
 	$args = array();
@@ -17,9 +17,6 @@ function tredekoration_japandi_catalog_url( $category = '', $page = 1 ) {
 	}
 	if ( '' !== $category ) {
 		$args['kategori'] = $category;
-	}
-	if ( $page > 1 ) {
-		$args['katalogside'] = $page;
 	}
 	return add_query_arg( $args, $url );
 }
@@ -44,33 +41,22 @@ function tredekoration_japandi_render_catalog() {
 
 	$raw_category = wp_unslash( $_GET['kategori'] ?? '' );
 	$category     = is_string( $raw_category ) ? sanitize_title( $raw_category ) : '';
-	$page         = filter_var(
-		$_GET['katalogside'] ?? 1,
-		FILTER_VALIDATE_INT,
-		array( 'options' => array( 'min_range' => 1, 'max_range' => 2147483647 ) )
-	);
 	$available    = function_exists( 'wc_get_product' )
 		&& ( 'yes' !== get_option( 'woocommerce_coming_soon' ) || current_user_can( 'manage_woocommerce' ) );
 	$categories   = $available ? \Tredekoration\Japandi\Catalog\catalog_categories() : array();
 	$by_slug      = array_column( $categories, null, 'slug' );
 	$selected     = $by_slug[ $category ] ?? null;
-	$not_found    = false === $page || ( '' !== $raw_category && ! $selected );
+	$not_found    = '' !== $raw_category && ! $selected;
+	$products     = $available && ! $not_found ? \Tredekoration\Japandi\Catalog\catalog_products( $selected['id'] ?? 0 ) : array();
 	$catalog      = array(
 		'available'     => $available,
 		'not_found'     => $not_found,
 		'category'      => $category,
 		'category_name' => $selected['name'] ?? '',
 		'categories'    => $categories,
-		'page'          => $page ?: 1,
-		'products'      => array(),
-		'pages'         => 0,
-		'total'         => 0,
+		'products'      => $products,
+		'total'         => count( $products ),
 	);
-	if ( $available && ! $not_found ) {
-		$result = \Tredekoration\Japandi\Catalog\catalog_products( $selected['id'] ?? 0, $page );
-		$catalog = array_merge( $catalog, $result );
-		$catalog['not_found'] = $page > max( 1, $catalog['pages'] );
-	}
 
 	$status = 200;
 	if ( ! $available ) {

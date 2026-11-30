@@ -17,13 +17,14 @@ function kiosk_fixture_image( $name ) {
 	return $id;
 }
 
-function kiosk_fixture_simple( $name, $category, $visibility = 'visible', $status = 'publish' ) {
+function kiosk_fixture_simple( $name, $category, $visibility = 'visible', $status = 'publish', $image_id = 0 ) {
 	$product = new WC_Product_Simple();
 	$product->set_name( $name );
 	$product->set_regular_price( '42' );
 	$product->set_category_ids( array( $category ) );
 	$product->set_catalog_visibility( $visibility );
 	$product->set_status( $status );
+	$product->set_image_id( $image_id );
 	$product->save();
 	return $product;
 }
@@ -74,8 +75,8 @@ $group->set_name( 'Katalog Gruppe' );
 $group->set_category_ids( array( $figures ) );
 $group->set_children( array( $child->get_id() ) );
 $group->save();
-for ( $i = 1; $i <= 8; ++$i ) {
-	kiosk_fixture_simple( sprintf( 'Figur %02d', $i ), $figures );
+for ( $i = 1; $i <= 43; ++$i ) {
+	kiosk_fixture_simple( sprintf( 'Figur %02d', $i ), $figures, 'visible', 'publish', $sand );
 }
 kiosk_fixture_simple( 'Skjult testvare', $baskets, 'hidden' );
 kiosk_fixture_simple( 'Kun ved søgning', $baskets, 'search' );

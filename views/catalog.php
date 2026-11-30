@@ -11,13 +11,12 @@ $version      = wp_get_theme()->get( 'Version' );
 $asset_base   = get_stylesheet_directory_uri() . '/assets/';
 $heading      = $catalog['category_name'] ?: 'Produktkatalog';
 $card_sizes   = '(min-width: 1280px) 390px, (min-width: 1080px) 31vw, (min-width: 600px) 46vw, 94vw';
-$display_data = static function ( $price, $image, $name ) use ( $card_sizes ) {
+$display_data = static function ( $price, $image, $name ) {
 	// catalog_price() supplies allowlisted WooCommerce markup for both server and client rendering.
 	return array(
 		'price'  => '' !== trim( $price ) ? $price : 'Pris ikke oplyst',
 		'src'    => esc_url_raw( $image['src'] ?? '' ),
 		'srcset' => $image['srcset'] ?? '',
-		'sizes'  => $card_sizes,
 		'alt'    => ! empty( $image['alt'] ) ? $image['alt'] : $name,
 	);
 };
@@ -78,10 +77,11 @@ $option_price = static function ( $html ) {
 			<p class="catalog-empty">Der er ingen produkter at vise her.</p>
 		<?php else : ?>
 			<div class="catalog-products">
-				<?php foreach ( $catalog['products'] as $product ) : ?>
+				<?php foreach ( $catalog['products'] as $position => $product ) : ?>
 					<?php
 					$name       = $product['name'];
 					$base       = $display_data( $product['price_html'], $product['image'], $name );
+					$defer      = $position >= 3 && '' !== $base['src'];
 					$option_id  = 'variant-' . (int) $product['id'];
 					$only_color = ! empty( $product['options'] );
 					foreach ( $product['options'] as $option ) {
@@ -94,9 +94,17 @@ $option_price = static function ( $html ) {
 					?>
 					<article class="catalog-card" data-catalog-card data-product-id="<?php echo (int) $product['id']; ?>">
 						<div class="catalog-frame">
-							<img data-catalog-image <?php if ( $base['src'] ) : ?>src="<?php echo esc_url( $base['src'] ); ?>"<?php else : ?>hidden<?php endif; ?>
-								<?php if ( $base['srcset'] ) : ?>srcset="<?php echo esc_attr( $base['srcset'] ); ?>" sizes="<?php echo esc_attr( $base['sizes'] ); ?>"<?php endif; ?>
-								alt="<?php echo esc_attr( $base['alt'] ); ?>" decoding="async">
+							<?php if ( $defer ) : ?>
+								<img data-catalog-image hidden data-src="<?php echo esc_url( $base['src'] ); ?>"
+									data-srcset="<?php echo esc_attr( $base['srcset'] ); ?>" sizes="<?php echo esc_attr( $card_sizes ); ?>"
+									alt="<?php echo esc_attr( $base['alt'] ); ?>" decoding="async">
+								<noscript><img src="<?php echo esc_url( $base['src'] ); ?>" alt="<?php echo esc_attr( $base['alt'] ); ?>"
+									<?php if ( $base['srcset'] ) : ?>srcset="<?php echo esc_attr( $base['srcset'] ); ?>" sizes="<?php echo esc_attr( $card_sizes ); ?>"<?php endif; ?>></noscript>
+							<?php else : ?>
+								<img data-catalog-image <?php if ( $base['src'] ) : ?>src="<?php echo esc_url( $base['src'] ); ?>"<?php else : ?>hidden<?php endif; ?>
+									<?php if ( $base['srcset'] ) : ?>srcset="<?php echo esc_attr( $base['srcset'] ); ?>"<?php endif; ?> sizes="<?php echo esc_attr( $card_sizes ); ?>"
+									alt="<?php echo esc_attr( $base['alt'] ); ?>" decoding="async">
+							<?php endif; ?>
 							<span data-catalog-placeholder<?php if ( $base['src'] ) : ?> hidden<?php endif; ?>>Billede på vej</span>
 						</div>
 						<div class="catalog-product-info">
@@ -122,17 +130,6 @@ $option_price = static function ( $html ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
-			<?php if ( $catalog['pages'] > 1 ) : ?>
-				<nav class="catalog-pagination" aria-label="Katalogsider">
-					<?php if ( $catalog['page'] > 1 ) : ?>
-						<a data-catalog-link rel="prev" href="<?php echo esc_url( tredekoration_japandi_catalog_url( $catalog['category'], $catalog['page'] - 1 ) ); ?>">Forrige side</a>
-					<?php endif; ?>
-					<span>Side <?php echo (int) $catalog['page']; ?> af <?php echo (int) $catalog['pages']; ?></span>
-					<?php if ( $catalog['page'] < $catalog['pages'] ) : ?>
-						<a data-catalog-link rel="next" href="<?php echo esc_url( tredekoration_japandi_catalog_url( $catalog['category'], $catalog['page'] + 1 ) ); ?>">Næste side</a>
-					<?php endif; ?>
-				</nav>
-			<?php endif; ?>
 		<?php endif; ?>
 	</main>
 	<script src="<?php echo esc_url( add_query_arg( 'ver', $version, $asset_base . 'catalog.js' ) ); ?>"></script>

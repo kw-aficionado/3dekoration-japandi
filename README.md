@@ -21,7 +21,7 @@ Du kan skifte tilbage ved at aktivere **Twenty Twenty-Four** under **Udseende �
 
 ## Kundekatalog på iPad
 
-Med **3Dekoration Japandi 1.1.0** eller nyere som aktivt tema kan du åbne [butikkens katalog](https://3dekoration.dk/katalog/) direkte. Kataloget har sin egen visning med store produktfotos, butikspriser, farver og en fast kategorimenu. Vareoplysningerne kommer fra WooCommerce. Genåbn den aktuelle kategori for at hente de seneste priser. Kataloget bruger butikkens internetforbindelse. Med simple permanente links bruges `/?tredekoration_katalog=1`.
+Med **3Dekoration Japandi 1.1.0** eller nyere som aktivt tema kan du åbne [butikkens katalog](https://3dekoration.dk/katalog/) direkte. Kataloget har store produktfotos, butikspriser, farver og en fast kategorimenu. Fra version 1.1.2 kan kunden scrolle gennem hele udvalget under **Alle** eller i en enkelt kategori. Vareoplysningerne kommer fra WooCommerce. Genåbn den aktuelle kategori for at hente de seneste priser. Kataloget bruger butikkens internetforbindelse. Med simple permanente links bruges `/?tredekoration_katalog=1`.
 
 ### iPad mini med iOS 12.5.8
 

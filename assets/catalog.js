@@ -10,24 +10,52 @@
     return null;
   }
 
+  function showImage(image, src, srcset) {
+    image.removeAttribute('data-src');
+    image.removeAttribute('data-srcset');
+    if (srcset) {
+      image.setAttribute('srcset', srcset);
+    } else {
+      image.removeAttribute('srcset');
+    }
+    if (src) {
+      image.src = src;
+    } else {
+      image.removeAttribute('src');
+    }
+    image.hidden = !src;
+  }
+
+  function loadFrame(frame) {
+    // A variant choice may already have loaded its own image before this callback.
+    var pending = frame.querySelector('[data-src]');
+    if (pending) showImage(pending, pending.getAttribute('data-src'), pending.getAttribute('data-srcset'));
+  }
+
+  var observer;
+  if (typeof window.IntersectionObserver === 'function') {
+    observer = new window.IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting || entries[i].intersectionRatio > 0) {
+          observer.unobserve(entries[i].target);
+          loadFrame(entries[i].target);
+        }
+      }
+    }, { rootMargin: '350px 0px' });
+  }
+  var deferred = document.querySelectorAll('[data-catalog-image][data-src]');
+  for (var i = 0; i < deferred.length; i++) {
+    var frame = deferred[i].parentNode;
+    if (observer) observer.observe(frame);
+    else loadFrame(frame);
+  }
+
   function updateVariant(select) {
     var card = ancestor(select, 'data-catalog-card');
     var data = JSON.parse(select.options[select.selectedIndex].getAttribute('data-display'));
     var image = card.querySelector('[data-catalog-image]');
-    if (data.srcset) {
-      image.setAttribute('sizes', data.sizes);
-      image.setAttribute('srcset', data.srcset);
-    } else {
-      image.removeAttribute('sizes');
-      image.removeAttribute('srcset');
-    }
     image.alt = data.alt;
-    if (data.src) {
-      image.src = data.src;
-    } else {
-      image.removeAttribute('src');
-    }
-    image.hidden = !data.src;
+    showImage(image, data.src, data.srcset);
     card.querySelector('[data-catalog-placeholder]').hidden = !!data.src;
     // The theme has already limited WooCommerce price markup to its presentation tags.
     card.querySelector('[data-catalog-price]').innerHTML = data.price;

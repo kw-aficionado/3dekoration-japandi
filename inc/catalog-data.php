@@ -200,18 +200,15 @@ function catalog_card( $product ) {
 	);
 }
 
-function catalog_products( $category_id = 0, $page = 1 ) {
-	$empty = array( 'products' => array(), 'pages' => 0, 'total' => 0 );
+function catalog_products( $category_id = 0 ) {
 	if ( ! function_exists( 'wc_get_products' ) ) {
-		return $empty;
+		return array();
 	}
 	$args = array(
 		'status'       => 'publish',
 		'has_password' => false,
 		'visibility'   => 'catalog',
-		'limit'        => 8,
-		'page'         => max( 1, (int) $page ),
-		'paginate'     => true,
+		'limit'        => -1,
 		'orderby'      => array( 'menu_order' => 'ASC', 'title' => 'ASC', 'ID' => 'ASC' ),
 	);
 	if ( $category_id ) {
@@ -220,12 +217,11 @@ function catalog_products( $category_id = 0, $page = 1 ) {
 	if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
 		$args['stock_status'] = array_values( array_diff( array_keys( wc_get_product_stock_status_options() ), array( 'outofstock' ) ) );
 	}
-	$result = wc_get_products( $args );
-	$cards  = array();
-	foreach ( $result->products as $product ) {
+	$cards = array();
+	foreach ( wc_get_products( $args ) as $product ) {
 		if ( $product->is_visible() ) {
 			$cards[] = catalog_card( $product );
 		}
 	}
-	return array( 'products' => $cards, 'pages' => (int) $result->max_num_pages, 'total' => (int) $result->total );
+	return $cards;
 }
