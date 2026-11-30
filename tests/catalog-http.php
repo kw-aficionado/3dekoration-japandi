@@ -73,6 +73,14 @@ $sand = $basket->query( './/option[contains(.,"Sand")]', $variable )->item( 0 );
 $sand_view = json_decode( $sand->getAttribute( 'data-display' ), true );
 kiosk_expect( strpos( $sand->textContent, '170,00' ) !== false && strpos( $sand_view['src'], 'katalog-sand' ) !== false, 'A variation without a photo should inherit its parent photo.' );
 foreach ( array( $first, $second, $basket, $fallback ) as $page ) {
+	// Real fixture cards include both a gallery attachment and a selectable variation.
+	$image_controls = 'self::a[@href] or self::button or self::summary or @role="button" or @role="link" or @aria-haspopup="dialog" or @onclick or @ontouchend or @usemap';
+	$clickable_images = '//img[@data-catalog-image]/ancestor-or-self::*[' . $image_controls . ']';
+	$overlay_controls = '//img[@data-catalog-image]/parent::*//*[' . $image_controls . ']';
+	kiosk_expect(
+		0 === $page->query( $clickable_images . ' | ' . $overlay_controls . ' | //*[@data-catalog-zoom or @data-catalog-lightbox]' )->length,
+		'A catalog product image has a link, enlargement control, or detail viewer.'
+	);
 	kiosk_expect( 0 === $page->query( '//a[contains(@href,"add-to-cart") or contains(@href,"/cart") or contains(@href,"/checkout") or contains(@href,"/product/")] | //button[@name="add-to-cart"]' )->length, 'Kiosk exposes an ordinary product or purchasing link.' );
 }
 $figures = array_merge( kiosk_products( kiosk_page( '/katalog/?kategori=test-figurer' ) ), kiosk_products( kiosk_page( '/katalog/?kategori=test-figurer&katalogside=2' ) ) );

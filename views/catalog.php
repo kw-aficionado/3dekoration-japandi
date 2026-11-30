@@ -15,7 +15,6 @@ $display_data = static function ( $price, $image, $name ) use ( $card_sizes ) {
 	// catalog_price() supplies allowlisted WooCommerce markup for both server and client rendering.
 	return array(
 		'price'  => '' !== trim( $price ) ? $price : 'Pris ikke oplyst',
-		'id'     => (int) ( $image['id'] ?? 0 ),
 		'src'    => esc_url_raw( $image['src'] ?? '' ),
 		'srcset' => $image['srcset'] ?? '',
 		'sizes'  => $card_sizes,
@@ -92,24 +91,12 @@ $option_price = static function ( $html ) {
 						}
 					}
 					$choice_label = $only_color ? 'Vælg farve' : 'Vælg variant';
-					$gallery      = array();
-					foreach ( $product['gallery'] as $image ) {
-						if ( ! empty( $image['src'] ) ) {
-							$gallery[] = array(
-								'id'     => (int) ( $image['id'] ?? 0 ),
-								'src'    => esc_url_raw( $image['src'] ),
-								'srcset' => $image['srcset'] ?? '',
-								'alt'    => ! empty( $image['alt'] ) ? $image['alt'] : $name,
-							);
-						}
-					}
 					?>
 					<article class="catalog-card" data-catalog-card data-product-id="<?php echo (int) $product['id']; ?>">
 						<div class="catalog-frame">
-							<img data-catalog-image data-attachment-id="<?php echo (int) $base['id']; ?>" <?php if ( $base['src'] ) : ?>src="<?php echo esc_url( $base['src'] ); ?>"<?php else : ?>hidden<?php endif; ?>
+							<img data-catalog-image <?php if ( $base['src'] ) : ?>src="<?php echo esc_url( $base['src'] ); ?>"<?php else : ?>hidden<?php endif; ?>
 								<?php if ( $base['srcset'] ) : ?>srcset="<?php echo esc_attr( $base['srcset'] ); ?>" sizes="<?php echo esc_attr( $base['sizes'] ); ?>"<?php endif; ?>
 								alt="<?php echo esc_attr( $base['alt'] ); ?>" decoding="async">
-							<button type="button" class="catalog-zoom" data-catalog-zoom data-gallery="<?php echo esc_attr( wp_json_encode( $gallery ) ); ?>" aria-label="<?php echo esc_attr( 'Forstør billede af ' . $name ); ?>" aria-haspopup="dialog" hidden><span>Forstør</span></button>
 							<span data-catalog-placeholder<?php if ( $base['src'] ) : ?> hidden<?php endif; ?>>Billede på vej</span>
 						</div>
 						<div class="catalog-product-info">
@@ -148,18 +135,6 @@ $option_price = static function ( $html ) {
 			<?php endif; ?>
 		<?php endif; ?>
 	</main>
-	<div class="catalog-lightbox" data-catalog-lightbox role="dialog" aria-modal="true" aria-labelledby="catalog-gallery-title" hidden>
-		<div class="catalog-gallery-header">
-			<h2 id="catalog-gallery-title"></h2>
-			<button type="button" data-gallery-close>Luk</button>
-		</div>
-		<div class="catalog-gallery-frame"><img data-gallery-photo alt=""></div>
-		<div class="catalog-gallery-controls" data-gallery-controls>
-			<button type="button" data-gallery-prev>Forrige billede</button>
-			<span data-gallery-count aria-live="polite"></span>
-			<button type="button" data-gallery-next>Næste billede</button>
-		</div>
-	</div>
 	<script src="<?php echo esc_url( add_query_arg( 'ver', $version, $asset_base . 'catalog.js' ) ); ?>"></script>
 </body>
 </html>

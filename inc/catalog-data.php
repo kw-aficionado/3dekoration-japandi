@@ -33,12 +33,8 @@ function catalog_image( $attachment_id ) {
 	$source = $attachment_id ? wp_get_attachment_image_src( $attachment_id, 'large' ) : false;
 	$image  = array(
 		'id'     => $source ? $attachment_id : 0,
-		'mime'   => $source ? (string) get_post_mime_type( $attachment_id ) : '',
 		'src'    => $source ? $source[0] : wc_placeholder_img_src( 'woocommerce_single' ),
-		'width'  => $source ? $source[1] : 0,
-		'height' => $source ? $source[2] : 0,
 		'srcset' => $source ? (string) wp_get_attachment_image_srcset( $attachment_id, 'large' ) : '',
-		'sizes'  => $source ? (string) wp_get_attachment_image_sizes( $attachment_id, 'large' ) : '',
 		'alt'    => $source ? catalog_text( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) : '',
 	);
 	$images[ $attachment_id ] = $image;
@@ -163,8 +159,7 @@ function catalog_card( $product ) {
 	}
 
 	$main_id = (int) $product->get_image_id();
-	$gallery_ids = array_values( array_diff( $product->get_gallery_image_ids(), array( $main_id ) ) );
-	$image_ids = array_merge( array( $main_id ), $gallery_ids, array_map( static function ( $child ) { return $child->get_image_id(); }, $public ) );
+	$image_ids = array_merge( array( $main_id ), array_map( static function ( $child ) { return $child->get_image_id(); }, $public ) );
 	_prime_post_caches( array_unique( array_filter( $image_ids ) ), false, true );
 
 	$image = catalog_image( $main_id );
@@ -199,7 +194,6 @@ function catalog_card( $product ) {
 		'name'       => catalog_text( $product->get_name() ),
 		'price_html' => catalog_price( $product ),
 		'image'      => $image,
-		'gallery'    => array_map( __NAMESPACE__ . '\\catalog_image', $gallery_ids ),
 		'categories' => array_map( 'intval', $product->get_category_ids() ),
 		'colors'     => array_values( array_unique( $colors ) ),
 		'options'    => $options,
